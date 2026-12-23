@@ -10,7 +10,7 @@
   color: #fff;
 }
 
-// The skills list is taller than one screen on small laptops and phones.
+// Photo plus text is taller than one screen on small laptops and phones.
 section:has(> .aboutMe-container) {
   height: auto;
   min-height: 100vh;
@@ -81,31 +81,6 @@ section:has(> .aboutMe-container) {
   box-shadow: 0 4px 16px rgba(34, 60, 122, 0.18);
 }
 
-.aboutMe-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 0.8rem;
-  margin-top: 1rem;
-}
-
-.aboutMe-skill {
-  display: flex;
-  align-items: center;
-  gap: 0.42rem;
-  background: #172554;
-  color: #e3e6f3;
-  border-radius: 1.2rem;
-  padding: 0.4rem 1rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-  box-shadow: 0 2px 8px rgba(23, 37, 84, 0.15);
-  transition: background 0.2s;
-}
-.aboutMe-skill img {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
 .aboutMe-right {
   flex: 1;
   height: 78vh;
@@ -151,14 +126,6 @@ section:has(> .aboutMe-container) {
   }
   .aboutMe-title {
     font-size: 2.2rem;
-  }
-  .aboutMe-skills {
-    gap: 0.5rem 0.7rem;
-  }
-  .aboutMe-skill {
-    font-size: 0.95rem;
-    padding: 0.4rem 0.8rem;
-    border-radius: 0.9rem;
   }
   .aboutMe-resume {
     font-size: 0.93rem;

@@ -30,6 +30,7 @@ const Links = () => {
     const items = [
         "Home",
         "About",
+        "Skills",
         "Experience",
         "Projects",
         "Contact",

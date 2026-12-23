@@ -7,6 +7,7 @@ import Parallax from './Components/parallax/Parallax';
 import Portfolio from './Components/portfolio/Portfolio';
 import AboutMe from './Components/aboutMe/AboutMe';
 import Experience from './Components/experience/Experience';
+import Skills from './Components/skills/Skills';
 
 const App = () => {
   return (
@@ -22,6 +23,9 @@ const App = () => {
       </section>
       <section>
         <AboutMe />
+      </section>
+      <section id='Skills'>
+        <Skills />
       </section>
       <section id='Experience'>
         <Parallax type="experience" />
