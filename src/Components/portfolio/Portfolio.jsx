@@ -4,6 +4,7 @@ import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { MdLaunch } from "react-icons/md";
 import { FiChevronDown } from "react-icons/fi";
 import { projects, moreProjects } from '../../utils/projects';
+import Lightbox from './Lightbox';
 
 // A small click-to-open menu, closed on an outside click. Used for the project's
 // several live demos and its several repositories.
@@ -32,32 +33,40 @@ const Menu = ({ label, items }) => {
 };
 
 // The image on the left. A single screenshot, or — when a project ships several
-// surfaces — a gallery whose thumbnails swap the main image. A screenshot that
-// isn't there yet simply drops out rather than showing a broken frame.
+// surfaces — a gallery whose thumbnails swap the main image. Clicking the image
+// opens it full screen. A screenshot that isn't there yet simply drops out
+// rather than showing a broken frame.
 const Media = ({ item, refEl }) => {
   const gallery = item.images?.length ? item.images : null;
+  const slides = gallery
+    ? gallery.map((g) => ({ src: g.src, title: `${item.title} — ${g.label}` }))
+    : [{ src: item.img, title: item.title }];
   const [active, setActive] = useState(0);
-  if (!gallery) {
-    return (
-      <div className="imageContainer" ref={refEl}>
-        <img src={item.img} alt={item.title} />
-      </div>
-    );
-  }
+  const [zoomed, setZoomed] = useState(false);
+
   return (
-    <div className="imageContainer gallery" ref={refEl}>
-      <img className="galleryMain" src={gallery[active].src} alt={`${item.title} — ${gallery[active].label}`}
-        onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
-      <div className="thumbs">
-        {gallery.map((g, i) => (
-          <button type="button" key={g.src} className={i === active ? 'active' : ''}
-            onClick={() => setActive(i)}>
-            <img src={g.src} alt={g.label}
-              onError={(e) => { e.currentTarget.closest('button').style.display = 'none'; }} />
-            <span>{g.label}</span>
-          </button>
-        ))}
-      </div>
+    <div className={gallery ? 'imageContainer gallery' : 'imageContainer'} ref={refEl}>
+      <button type="button" className="zoom" aria-label={`Enlarge ${slides[active].title}`}
+        onClick={() => setZoomed(true)}>
+        {/* keyed by src so a hidden broken image does not stay hidden after a swap */}
+        <img key={slides[active].src} src={slides[active].src} alt={slides[active].title}
+          onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
+      </button>
+      {gallery && (
+        <div className="thumbs">
+          {gallery.map((g, i) => (
+            <button type="button" key={g.src} className={i === active ? 'active' : ''}
+              onClick={() => setActive(i)}>
+              <img src={g.src} alt={g.label}
+                onError={(e) => { e.currentTarget.closest('button').style.display = 'none'; }} />
+              <span>{g.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {zoomed && (
+        <Lightbox slides={slides} index={active} onIndex={setActive} onClose={() => setZoomed(false)} />
+      )}
     </div>
   );
 };

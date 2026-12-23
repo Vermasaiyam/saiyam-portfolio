@@ -4,6 +4,7 @@
     position: relative;
 
     .progress {
+        pointer-events: none; // only a heading; its tall padding must not swallow taps
         position: sticky;
         top: 0;
         left: 0;
@@ -194,7 +195,6 @@
             object-fit: contain;
             border-radius: 10px;
 
-            @include mobile { height: 260px; }
         }
 
         .thumbs {
@@ -359,4 +359,27 @@
             }
         }
     }
+}
+
+// The project image is a button that opens the full-screen viewer.
+.portfolio .imageContainer .zoom {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: zoom-in;
+
+    img { transition: transform 0.3s ease; }
+
+    &:hover img, &:focus-visible img { transform: scale(1.04); }
+    &:focus-visible { outline: 2px solid orange; outline-offset: 4px; }
+}
+
+.portfolio .imageContainer.gallery .zoom {
+    flex: 1;
+    min-height: 0;
+
+    @include mobile { flex: none; height: 260px; }
 }

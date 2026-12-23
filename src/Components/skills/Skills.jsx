@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaAws, FaDatabase, FaJava } from 'react-icons/fa6';
 import {
@@ -56,31 +56,43 @@ const GROUPS = [
 ];
 
 const card = {
-  hidden: { opacity: 0, y: 60 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut", staggerChildren: 0.05 } },
+  hidden: { opacity: 0, x: -60 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut", staggerChildren: 0.03 } },
 };
 const chip = { hidden: { opacity: 0, scale: 0.6 }, show: { opacity: 1, scale: 1 } };
 
-const Skills = () => (
-  <div className="skills">
-    <h1>Tech Stack</h1>
-    <div className="skills-grid">
-      {GROUPS.map(([title, items]) => (
-        <motion.div className="skills-card" key={title} variants={card} initial="hidden" whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}>
-          <h2>{title}</h2>
-          <ul>
-            {items.map(([name, Icon, color]) => (
-              <motion.li key={name} variants={chip} whileHover={{ y: -4, scale: 1.06 }}>
-                <Icon style={{ color }} aria-hidden="true" />
-                {name}
-              </motion.li>
-            ))}
-          </ul>
-        </motion.div>
-      ))}
+// Everything fits one screen: all groups as rows, or on phones one group at a time
+// picked from tabs that show how many skills each holds.
+const Skills = () => {
+  const [active, setActive] = useState(0);
+  return (
+    <div className="skills">
+      <h1>Tech Stack</h1>
+      <div className="skills-tabs">
+        {GROUPS.map(([title, items], i) => (
+          <button type="button" key={title} aria-pressed={i === active} onClick={() => setActive(i)}>
+            {title} <span>{items.length}</span>
+          </button>
+        ))}
+      </div>
+      <div className="skills-grid">
+        {GROUPS.map(([title, items], i) => (
+          <motion.div className={i === active ? 'skills-card active' : 'skills-card'} key={title}
+            variants={card} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+            <h2>{title}</h2>
+            <ul>
+              {items.map(([name, Icon, color]) => (
+                <motion.li key={name} variants={chip} whileHover={{ y: -4, scale: 1.06 }}>
+                  <Icon style={{ color }} aria-hidden="true" />
+                  {name}
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        ))}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default Skills;
