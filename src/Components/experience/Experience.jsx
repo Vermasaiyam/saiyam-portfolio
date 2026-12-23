@@ -12,35 +12,20 @@ const items = [
     id: 1,
     company: "Salescode.ai",
     role: "Software Engineer",
-    duration: "October 2025 – Present",
-    period: "Current",
+    duration: "July 2025 – Present",
     current: true,
     companyLink: "https://salescode.ai",
     location: "On-site, Gurugram",
-    desc: "Designing and optimizing high-performance web and mobile solutions for enterprise B2B clients, while driving database efficiency and cloud infrastructure improvements.",
+    desc: "Build and ship full-stack web, mobile and backend solutions for enterprise clients, from requirement to production.",
     bullets: [
-      "Architected end-to-end responsive interfaces across web and mobile using Flutter, ReactJS, and TypeScript, serving enterprise clients across multiple B2B verticals",
-      "Streamlined complex SQL queries and database schemas, cutting data retrieval latency by 30% and ensuring consistent performance at scale",
-      "Deployed and maintained cloud-hosted features on AWS, improving application uptime and scalability for 1000+ concurrent users",
+      "Developed cross-platform Flutter apps for iOS, Android and Web from a shared codebase, using Provider and GoRouter, reducing platform-specific development effort by 40%",
+      "Designed a configuration-driven multi-LOB platform with React.js and TypeScript that onboards enterprise clients through runtime configuration instead of new code, cutting onboarding time by 60%",
+      "Built reusable Flutter widgets and React.js component libraries with Tailwind CSS, improving feature delivery speed by 30%",
+      "Developed Spring Boot REST APIs with Spring Security, Spring Data JPA and MySQL for authentication, database operations and business logic",
+      "Optimised REST API integration and data fetching, reducing average data-loading latency by 150ms",
+      "Automated testing across the stack with JUnit, Playwright, Flutter Test and Patrol, including headless test execution",
     ],
-    skills: ["ReactJS", "Flutter", "TypeScript", "SQL", "Spring Boot", "MERN", "AWS", "REST APIs"],
-  },
-  {
-    id: 2,
-    company: "Salescode.ai",
-    role: "Software Engineer Trainee",
-    duration: "July 2025 – September 2025",
-    period: "3 months",
-    current: false,
-    companyLink: "https://salescode.ai",
-    location: "On-site, Gurugram",
-    desc: "Built interactive dashboards and reusable UI components that transformed raw sales data into actionable visual insights, while delivering performant backend APIs.",
-    bullets: [
-      "Developed 10+ reusable UI components with Flutter, ReactJS, and Tailwind CSS, reducing average feature development time by 40%",
-      "Implemented RESTful APIs with Node.js and Express, reducing average response time by 150ms and accelerating data retrieval for interactive dashboards",
-      "Integrated MongoDB data pipelines to power real-time sales dashboards, turning complex datasets into clear, actionable visualizations",
-    ],
-    skills: ["ReactJS", "Flutter", "TypeScript", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+    skills: ["Java", "Spring Boot", "Spring Security", "MySQL", "React.js", "TypeScript", "Flutter", "REST APIs", "JUnit", "Playwright", "Patrol"],
   },
 ];
 
@@ -71,11 +56,7 @@ const Single = ({ item }) => {
               <span className="durationText">{item.duration}</span>
             </div>
 
-            {item.current ? (
-              <div className="currentBadge">● Currently Working</div>
-            ) : (
-              <div className="periodChip">{item.period}</div>
-            )}
+            {item.current && <div className="currentBadge">● Currently Working</div>}
 
             <a href={item.companyLink} target="_blank" rel="noopener noreferrer" className="visitBtn">
               Visit Company <MdLaunch />

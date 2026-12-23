@@ -32,7 +32,8 @@
     z-index: 10;
 
     @include mobile {
-      padding-top: calc(100vh - 80px);
+      position: static;
+      padding-top: 50px;
       font-size: 20px;
     }
 
@@ -46,14 +47,25 @@
     }
   }
 
+  // Grow with the content instead of the global 100vh section.
+  section {
+    height: auto;
+    min-height: 100vh;
+  }
+
   // ── Section container (mirrors Portfolio's .container) ──────────────────
   .exp-container {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
+    padding: 9rem 0 5rem; // clears the sticky header
     overflow: hidden;
+
+    @include mobile {
+      padding: 1rem 0 6rem;
+    }
 
     .exp-wrapper {
       max-width: 1366px;
@@ -221,16 +233,6 @@
           @include mobile {
             font-size: 0.74rem;
           }
-        }
-
-        .periodChip {
-          background: rgba(255, 140, 0, 0.12);
-          color: orange;
-          border: 1px solid rgba(255, 140, 0, 0.28);
-          border-radius: 2rem;
-          padding: 0.28rem 1.1rem;
-          font-size: 0.84rem;
-          font-weight: 600;
         }
 
         .visitBtn {

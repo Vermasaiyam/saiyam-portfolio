@@ -107,8 +107,12 @@ const Contact = () => {
           </motion.div>
           <motion.div variants={variants} className="item">
             <h2>Address</h2>
+            <a href="https://www.google.com/maps/search/?api=1&query=Gurugram+Haryana+India" target="_blank" rel="noopener noreferrer">
+              <span>Gurugram, Haryana, India</span>
+            </a>
+            <br />
             <a href="https://www.google.com/maps/search/?api=1&query=gali+number+4+master+colony+brahmpuri+meerut" target="_blank">
-              <span>1958, Master Colony, Brahmpuri, Meerut, Uttar Pradesh</span>
+              <span>1958, Master Colony, Brahmpuri, Meerut, Uttar Pradesh, India</span>
             </a>
 
           </motion.div>

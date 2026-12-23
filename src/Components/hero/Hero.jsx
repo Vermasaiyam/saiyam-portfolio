@@ -44,7 +44,7 @@ const Hero = () => {
             <div className="wrapper">
                 <motion.div className="textContainer" variants={textVariants} initial="initial" animate="animate">
                     <motion.h2 variants={textVariants}>SAIYAM VERMA</motion.h2>
-                    <motion.h1 variants={textVariants}>Full Stack Web Developer</motion.h1>
+                    <motion.h1 variants={textVariants}>Full Stack Software Engineer</motion.h1>
                     <motion.div className="buttons" variants={textVariants}>
                         <a href="#Projects">
                         <motion.button variants={textVariants}>My Works</motion.button>
@@ -59,7 +59,7 @@ const Hero = () => {
                 </motion.div>
             </div>
             <motion.div className="slidingTextContainer" variants={sliderVariants} initial="initial" animate="animate">
-                SAIYAM VERMA: Full Stack Web Developer
+                SAIYAM VERMA: Full Stack Software Engineer
             </motion.div>
             <div className='imageContainer'>
                 <img src="./hero.png" alt="Saiyam Verma" />

@@ -10,6 +10,12 @@
   color: #fff;
 }
 
+// The skills list is taller than one screen on small laptops and phones.
+section:has(> .aboutMe-container) {
+  height: auto;
+  min-height: 100vh;
+}
+
 .animated-gradient {
   background: linear-gradient(135deg, #0a183d 60%, #3b82f6 100%, #60a5fa 80%, #a5b4fc 100%);
   background-size: 200% 200%;
@@ -138,11 +144,7 @@
     padding: 1.2rem 0.7rem;
     border-radius: 1.2rem;
     gap: 1rem;
-    height: 100vh;
-    min-height: unset;
-    max-height: unset;
     box-sizing: border-box;
-    overflow-y: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
